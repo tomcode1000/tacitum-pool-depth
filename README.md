@@ -2,7 +2,7 @@
 
 **A Telegraph miner that answers "how much liquidity is in this Solana pool?" for pools no other miner can read, from the pool's own vaults on chain, and declines with a reason where nobody can attribute the reserves.**
 
-Telegraph Hackathon Season II, **Track 02 (Miners / Providers)**. A sibling of the [adverse-media miner](../miner/README.md), with its own registration, endpoint and tests.
+Telegraph Hackathon Season II, **Track 02 (Miners / Providers)**. A sibling of the [adverse-media miner](https://github.com/tomcode1000/tacitum/tree/main/miner), with its own registration, endpoint and tests.
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@ In Telegraph's public feed for 24 to 27 Nov 2026, `LIQUIDITY_DEPTH_VERIFY_GENERA
 2. **Reserve rule:** a reserve counts only if the token account's owner *is* the pool account (`getTokenAccountsByOwner`), which holds for Orca, Raydium CLMM, Meteora DLMM, Byreal, BisonFi and others. Raydium AMM v4 and CPMM keep vaults under an authority, so their two vault addresses are read from the pool account at the published layout offsets (tokens spammed to the pool address are ignored).
 3. Price the two largest such vaults with Jupiter; `liquidity_usd` is their sum. Other holdings are reported apart, never added.
 4. **Route check and depth:** quote $1k, $10k and $100k through Jupiter restricted to this DEX with direct routes only. If Jupiter routes through this exact pool, `route_verified: true` and the price impact is returned.
-5. **Decline, don't guess.** If the pool account doesn't own its reserves (Scorch's shared vaults, Manifest's global orders, Deriverse's and JupLend's protocol vaults, Sanctum's multi-token pool), the answer is a 422 with the reason. Our pre-build check ([FINDINGS](../benchmarks/liquidity-depth/FINDINGS.md)) showed generic methods give wrong numbers there, by up to 100 times.
+5. **Decline, don't guess.** If the pool account doesn't own its reserves (Scorch's shared vaults, Manifest's global orders, Deriverse's and JupLend's protocol vaults, Sanctum's multi-token pool), the answer is a 422 with the reason. Our pre-build check ([FINDINGS](https://github.com/tomcode1000/tacitum/blob/main/benchmarks/liquidity-depth/FINDINGS.md)) showed generic methods give wrong numbers there, by up to 100 times.
 
 Every answer names its vault accounts and slot, so anyone can re-read them on chain.
 
@@ -32,7 +32,7 @@ curl "https://depth.54-255-109-186.sslip.io/api/depth?pool=8FnX3xo2yYw3EUE6w3nQA
 
 ## Quality
 
-Measured against GeckoTerminal, an independent indexer, on two sets frozen (sha256) before the miner ran. Details are in [FINDINGS](../benchmarks/liquidity-depth/FINDINGS.md).
+Measured against GeckoTerminal, an independent indexer, on two sets frozen (sha256) before the miner ran. Details are in [FINDINGS](https://github.com/tomcode1000/tacitum/blob/main/benchmarks/liquidity-depth/FINDINGS.md).
 
 | Set | Answered | Accuracy vs GeckoTerminal |
 |---|---|---|
@@ -59,7 +59,7 @@ node scripts/miner-register.mjs --miner depth --dry             # then without -
 
 ## On Telegraph: before and after (28 Nov 2026)
 
-Bought through Tacitum's private `ask` (one-time payer, each real pool hidden among 3 decoy pools), then asked again with no miner named so Telegraph's router chose. Full record: [evidence/depth-through-tacitum-2026-11-28.json](../evidence/depth-through-tacitum-2026-11-28.json).
+Bought through Tacitum's private `ask` (one-time payer, each real pool hidden among 3 decoy pools), then asked again with no miner named so Telegraph's router chose. Full record: [evidence/depth-through-tacitum-2026-11-28.json](https://github.com/tomcode1000/tacitum/blob/main/evidence/depth-through-tacitum-2026-11-28.json).
 
 | Pool (asks before, all unanswered) | tacitum-pool-depth via Tacitum | Telegraph router's pick |
 |---|---|---|
