@@ -1,8 +1,12 @@
 # Tacitum Solana Pool Depth
 
+[![tests](https://github.com/tomcode1000/tacitum-pool-depth/actions/workflows/test.yml/badge.svg)](https://github.com/tomcode1000/tacitum-pool-depth/actions/workflows/test.yml) [![demo video](https://img.shields.io/badge/demo%20video-4%20min-red?logo=youtube)](https://youtu.be/pbUE7bz3jtc)
+
+Standalone repo: https://github.com/tomcode1000/tacitum-pool-depth (history copied from [tacitum/depth-miner](https://github.com/tomcode1000/tacitum/tree/main/depth-miner), original dates kept). Check it with no keys or network: `git clone https://github.com/tomcode1000/tacitum-pool-depth && cd tacitum-pool-depth && npm test` (33 tests, Node 20+).
+
 **A Telegraph miner that answers "how much liquidity is in this Solana pool?" for pools no other miner can read, from the pool's own vaults on chain, and declines with a reason where nobody can attribute the reserves.**
 
-Telegraph Hackathon Season II, **Track 02 (Miners / Providers)**. A sibling of the [adverse-media miner](https://github.com/tomcode1000/tacitum/tree/main/miner), with its own registration, endpoint and tests.
+Telegraph Hackathon Season II, **Track 02 (Miners / Providers)**. A sibling of the [adverse-media miner](https://github.com/tomcode1000/tacitum-adverse-media), with its own registration, endpoint and tests.
 
 | | |
 |---|---|
